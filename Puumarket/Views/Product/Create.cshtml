@@ -4,45 +4,152 @@
     ViewData["Title"] = "Uue toote lisamine";
 }
 
-<h1>@ViewData["Title"]</h1>
+<style>
+    :root {
+        --wood-dark: #3E2723;
+        --wood-medium: #5D4037;
+        --wood-light: #D7CCC8;
+        --wood-bg: #F5F2EB;
+        --forest-green: #2E7D32;
+        --forest-hover: #1B5E20;
+    }
 
-<form asp-action="Create">
-    <div class="form-group">
-        <label asp-for="Name" class="control-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+    body {
+        background-color: var(--wood-bg);
+    }
+
+    .wood-card {
+        background: #ffffff;
+        border-radius: 12px;
+        border-left: 8px solid var(--wood-medium);
+        box-shadow: 0 4px 15px rgba(93, 64, 55, 0.1);
+        padding: 30px;
+        max-width: 600px;
+        margin: 40px auto;
+    }
+
+    .wood-title {
+        color: var(--wood-dark);
+        font-weight: 700;
+        margin-bottom: 25px;
+        border-bottom: 2px dashed var(--wood-light);
+        padding-bottom: 10px;
+    }
+
+    .wood-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+    }
+
+    .wood-input {
+        width: 100% !important;
+        border: 2px solid var(--wood-light) !important;
+        border-radius: 8px !important;
+        padding: 10px 15px !important;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+        .wood-input:focus {
+            border-color: var(--wood-medium) !important;
+            box-shadow: 0 0 0 0.2rem rgba(93, 64, 55, 0.2) !important;
+            outline: none;
+        }
+
+    .wood-label {
+        color: var(--wood-medium);
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-align: left;
+    }
+
+    .btn-wood-submit {
+        background-color: var(--forest-green);
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        font-weight: 600;
+        border-radius: 8px;
+        width: 100%;
+        transition: background 0.2s;
+        margin-top: 10px;
+    }
+
+        .btn-wood-submit:hover {
+            background-color: var(--forest-hover);
+            color: white;
+        }
+
+    .wood-link {
+        color: var(--wood-medium);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+        .wood-link:hover {
+            color: var(--wood-dark);
+            text-decoration: underline;
+        }
+
+    .wood-row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .wood-col {
+        flex: 1;
+    }
+</style>
+
+<div class="wood-card">
+    <h1 class="wood-title">🪵 @ViewData["Title"]</h1>
+
+    <form asp-action="Create">
+        <div class="wood-group">
+            <label asp-for="Name" class="wood-label">Toote nimetus</label>
+            <input asp-for="Name" class="wood-input" placeholder="Nt: Kuuse pruss 50x100" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="wood-row">
+            <div class="wood-col wood-group">
+                <label asp-for="Price" class="wood-label">Hind (€)</label>
+                <input asp-for="Price" class="wood-input" type="number" step="0.01" placeholder="0.00" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <div class="wood-col wood-group">
+                <label asp-for="Quantity" class="wood-label">Kogus (tk)</label>
+                <input asp-for="Quantity" class="wood-input" type="number" placeholder="0" />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="wood-group mb-4">
+            <label asp-for="Category" class="wood-label">Kategooria</label>
+            <select asp-for="Category" class="wood-input">
+                <option value="">-- Vali kategooria --</option>
+                <option value="Saematerjal">🌲 Saematerjal</option>
+                <option value="Kinnitusvahendid">🔩 Kinnitusvahendid</option>
+                <option value="Tööriistad">🪓 Tööriistad</option>
+                <option value="Viimistlusmaterjalid">🎨 Viimistlusmaterjalid</option>
+                <option value="Plaatmaterjalid">📋 Plaatmaterjalid</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger small"></span>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-wood-submit">
+                💾 Lisa toode andmebaasi
+            </button>
+        </div>
+    </form>
+
+    <div class="text-center mt-4">
+        <a asp-action="Index" class="wood-link">← Tagasi nimekirja juurde</a>
     </div>
-
-    <div class="form-group">
-        <label asp-for="Price" class="control-label"></label>
-        <input asp-for="Price" class="form-control" type="number" step="0.01" />
-        <span asp-validation-for="Price" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Quantity" class="control-label"></label>
-        <input asp-for="Quantity" class="form-control" type="number" />
-        <span asp-validation-for="Quantity" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Category" class="control-label"></label>
-        <select asp-for="Category" class="form-control">
-            <option value="">Vali kategooria</option>
-            <option value="Saematerjal">Saematerjal</option>
-            <option value="Kinnitusvahendid">Kinnitusvahendid</option>
-            <option value="Tööriistad">Tööriistad</option>
-            <option value="Viimistlusmaterjalid">Viimistlusmaterjalid</option>
-            <option value="Plaatmaterjalid">Plaatmaterjalid</option>
-        </select>
-        <span asp-validation-for="Category" class="text-danger"></span>
-    </div>
-
-    <div class="form-group mt-3">
-        <input type="submit" value="Lisa" class="btn btn-primary" />
-    </div>
-</form>
-
-<div>
-    <a asp-action="Index">Tagasi nimekirja juurde</a>
 </div>
+
+<!-- Tehisintellekti kasutus / AI usage: Selle vaate stiliseerimine ja disaini vigade parandus on loodud tehisintellekti abiga. -->

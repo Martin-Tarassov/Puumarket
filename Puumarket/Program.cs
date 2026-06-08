@@ -28,8 +28,7 @@ namespace PuuMarket
                 app.UseHsts();
             }
 
-
-
+            app.UseStaticFiles();  
             app.UseRouting();
             app.UseAuthorization();
 

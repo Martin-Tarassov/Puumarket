@@ -4,46 +4,200 @@
     ViewData["Title"] = "Toote muutmine";
 }
 
-<h1>@ViewData["Title"]</h1>
+<style>
+    :root {
+        --color-bg: #F9F8F6;
+        --color-surface: #FFFFFF;
+        --color-text-main: #2C2523;
+        --color-text-muted: #7A6F6C;
+        --color-border: #E8E5E2;
+        --color-accent-wood: #8D6E63;
+        --color-accent-ochre: #D84315;
+        --color-accent-hover: #BF360C;
+    }
 
-<form asp-action="Update">
-    <input type="hidden" asp-for="Id" />
+    body {
+        background-color: var(--color-bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--color-text-main);
+        -webkit-font-smoothing: antialiased;
+    }
 
-    <div class="form-group">
-        <label asp-for="Name" class="control-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+    .premium-card {
+        background: var(--color-surface) !important;
+        border-radius: 16px !important;
+        border: 1px solid var(--color-border) !important;
+        box-shadow: 0 10px 30px rgba(44, 37, 35, 0.04) !important;
+        padding: 45px 50px !important;
+        max-width: 800px !important;
+        margin: 60px auto !important;
+        position: relative;
+        box-sizing: border-box !important;
+    }
+
+        .premium-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: var(--color-accent-wood);
+            border-radius: 0 0 4px 4px;
+        }
+
+    .premium-title-wrapper {
+        margin-bottom: 35px !important;
+        text-align: center;
+    }
+
+    .premium-title {
+        color: var(--color-text-main) !important;
+        font-weight: 700 !important;
+        font-size: 2rem !important;
+        letter-spacing: -0.5px !important;
+        margin: 0 !important;
+    }
+
+    .premium-group {
+        display: flex !important;
+        flex-direction: column !important;
+        margin-bottom: 24px !important;
+    }
+
+    .premium-label {
+        font-size: 0.9rem !important;
+        color: var(--color-text-muted) !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        margin-bottom: 8px !important;
+        text-align: left !important;
+    }
+
+    .premium-input {
+        width: 100% !important;
+        background: #FFFFFF !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 8px !important;
+        padding: 12px 16px !important;
+        color: var(--color-text-main) !important;
+        font-size: 1rem !important;
+        outline: none !important;
+        transition: all 0.2s ease !important;
+        box-sizing: border-box !important;
+    }
+
+        .premium-input:focus {
+            border-color: var(--color-accent-wood) !important;
+            box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.1) !important;
+        }
+
+    .btn-premium-submit {
+        background-color: var(--color-accent-ochre) !important;
+        color: #FFFFFF !important;
+        padding: 15px 30px !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        letter-spacing: 0.3px !important;
+        border-radius: 8px !important;
+        width: 100% !important;
+        text-align: center !important;
+        text-decoration: none !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 0 4px 12px rgba(216, 67, 21, 0.15) !important;
+        box-sizing: border-box !important;
+        margin-top: 10px !important;
+    }
+
+        .btn-premium-submit:hover {
+            background-color: var(--color-accent-hover) !important;
+            box-shadow: 0 6px 20px rgba(216, 67, 21, 0.25) !important;
+            transform: translateY(-1px);
+        }
+
+        .btn-premium-submit:active {
+            transform: translateY(0);
+        }
+
+    .premium-back-link {
+        color: var(--color-text-muted) !important;
+        text-decoration: none !important;
+        font-size: 0.95rem !important;
+        font-weight: 500 !important;
+        transition: color 0.2s ease !important;
+        display: inline-block !important;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+    }
+
+        .premium-back-link:hover {
+            color: var(--color-text-main) !important;
+            border-bottom-color: var(--color-text-main);
+        }
+
+    .premium-row {
+        display: flex !important;
+        gap: 20px !important;
+    }
+
+    .premium-col {
+        flex: 1 !important;
+    }
+</style>
+
+<div class="premium-card">
+    <div class="premium-title-wrapper">
+        <h1 class="premium-title">@ViewData["Title"]</h1>
     </div>
 
-    <div class="form-group">
-        <label asp-for="Price" class="control-label"></label>
-        <input asp-for="Price" class="form-control" type="number" step="0.01" />
-        <span asp-validation-for="Price" class="text-danger"></span>
-    </div>
+    <form asp-action="Update">
+        <input type="hidden" asp-for="Id" />
 
-    <div class="form-group">
-        <label asp-for="Quantity" class="control-label"></label>
-        <input asp-for="Quantity" class="form-control" type="number" />
-        <span asp-validation-for="Quantity" class="text-danger"></span>
-    </div>
+        <div class="premium-group">
+            <label asp-for="Name" class="premium-label">Toote nimetus</label>
+            <input asp-for="Name" class="premium-input" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
 
-    <div class="form-group">
-        <label asp-for="Category" class="control-label"></label>
-        <select asp-for="Category" class="form-control">
-            <option value="Saematerjal">Saematerjal</option>
-            <option value="Kinnitusvahendid">Kinnitusvahendid</option>
-            <option value="Tööriistad">Tööriistad</option>
-            <option value="Viimistlusmaterjalid">Viimistlusmaterjalid</option>
-            <option value="Plaatmaterjalid">Plaatmaterjalid</option>
-        </select>
-        <span asp-validation-for="Category" class="text-danger"></span>
-    </div>
+        <div class="premium-row">
+            <div class="premium-col premium-group">
+                <label asp-for="Price" class="premium-label">Hind (€)</label>
+                <input asp-for="Price" class="premium-input" type="number" step="0.01" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
 
-    <div class="form-group mt-3">
-        <input type="submit" value="Salvesta" class="btn btn-primary" />
-    </div>
-</form>
+            <div class="premium-col premium-group">
+                <label asp-for="Quantity" class="premium-label">Kogus (tk)</label>
+                <input asp-for="Quantity" class="premium-input" type="number" />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+        </div>
 
-<div>
-    <a asp-action="Index">Tagasi nimekirja juurde</a>
+        <div class="premium-group">
+            <label asp-for="Category" class="premium-label">Kategooria</label>
+            <select asp-for="Category" class="premium-input">
+                <option value="Saematerjal">Saematerjal</option>
+                <option value="Kinnitusvahendid">Kinnitusvahendid</option>
+                <option value="Tööriistad">Tööriistad</option>
+                <option value="Viimistlusmaterjalid">Viimistlusmaterjalid</option>
+                <option value="Plaatmaterjalid">Plaatmaterjalid</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger small"></span>
+        </div>
+
+        <div>
+            <button type="submit" class="btn-premium-submit">
+                Salvesta muudatused
+            </button>
+        </div>
+    </form>
+
+    <div class="text-center mt-4">
+        <a asp-action="Index" class="premium-back-link">Tagasi tootenimekirja</a>
+    </div>
 </div>
+
+<!-- Tehisintellekti kasutus / AI usage: Muatmisvaate disain on täielikult moderniseeritud ja kohandatud minimalistliku premium-stiili nõuetele tehisintellekti abiga. -->

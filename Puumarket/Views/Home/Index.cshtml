@@ -2,29 +2,269 @@
     ViewData["Title"] = "Avaleht";
 }
 
-<div class="jumbotron bg-light p-5 rounded">
-    <h1 class="display-4">📦 Puumarket</h1>
-    <p class="lead">Puidumaterjalide kaupade ja töötajate haldamise süsteem</p>
-    <hr class="my-4">
+<style>
+    :root {
+        --color-bg: #F9F8F6;
+        --color-surface: #FFFFFF;
+        --color-text-main: #2C2523;
+        --color-text-muted: #7A6F6C;
+        --color-border: #E8E5E2;
+        --color-accent-wood: #8D6E63;
+        --color-accent-ochre: #D84315;
+        --color-accent-hover: #BF360C;
+        --color-success: #2E7D32;
+    }
+
+    body {
+        background-color: var(--color-bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--color-text-main);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .dashboard-wrapper {
+        max-width: 1100px !important;
+        margin: 40px auto !important;
+        padding: 0 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .dashboard-hero {
+        background: var(--color-surface) !important;
+        border-radius: 16px !important;
+        border: 1px solid var(--color-border) !important;
+        box-shadow: 0 10px 30px rgba(44, 37, 35, 0.04) !important;
+        padding: 50px 60px !important;
+        margin-bottom: 35px !important;
+        position: relative;
+    }
+
+        .dashboard-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 60px;
+            right: 60px;
+            height: 3px;
+            background: var(--color-accent-wood);
+            border-radius: 0 0 4px 4px;
+        }
+
+    .hero-subtitle {
+        font-size: 0.85rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 2px !important;
+        color: var(--color-text-muted) !important;
+        margin-bottom: 10px !important;
+        display: block;
+        font-weight: 700;
+    }
+
+    .hero-title {
+        color: var(--color-text-main) !important;
+        font-weight: 800 !important;
+        font-size: 2.6rem !important;
+        letter-spacing: -1px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .hero-text {
+        font-size: 1.1rem !important;
+        color: var(--color-text-muted) !important;
+        margin: 0 !important;
+        line-height: 1.6;
+    }
+
+    .advantages-section-title {
+        font-size: 1.1rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1.5px !important;
+        color: var(--color-accent-wood) !important;
+        font-weight: 700 !important;
+        margin-bottom: 20px !important;
+        text-align: center !important;
+    }
+
+    .metrics-row {
+        display: flex !important;
+        gap: 20px !important;
+        margin-bottom: 45px !important;
+    }
+
+    .metric-card {
+        flex: 1 !important;
+        background: var(--color-surface) !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 12px !important;
+        padding: 24px !important;
+        box-shadow: 0 4px 15px rgba(44, 37, 35, 0.01) !important;
+        transition: transform 0.2s ease !important;
+    }
+
+        .metric-card:hover {
+            transform: translateY(-2px) !important;
+        }
+
+    .metric-label {
+        font-size: 1.1rem !important;
+        color: var(--color-text-main) !important;
+        font-weight: 700 !important;
+        margin-bottom: 8px !important;
+        display: block;
+        letter-spacing: -0.3px !important;
+    }
+
+    .metric-text {
+        font-size: 0.9rem !important;
+        color: var(--color-text-muted) !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+    }
+
+    .premium-dashboard-grid {
+        display: flex !important;
+        gap: 30px !important;
+    }
+
+    .dashboard-card {
+        flex: 1 !important;
+        background: var(--color-surface) !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 16px !important;
+        padding: 40px !important;
+        box-shadow: 0 4px 20px rgba(44, 37, 35, 0.02) !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        text-decoration: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        position: relative;
+    }
+
+        .dashboard-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0px;
+            background-color: var(--color-accent-ochre);
+            border-radius: 0 0 16px 16px;
+            transition: height 0.25s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 15px 35px rgba(44, 37, 35, 0.06) !important;
+            border-color: var(--color-accent-wood) !important;
+        }
+
+            .dashboard-card:hover::after {
+                height: 4px;
+            }
+
+    .card-meta {
+        font-size: 0.8rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1.5px !important;
+        color: var(--color-accent-wood) !important;
+        font-weight: 700 !important;
+        margin-bottom: 12px !important;
+        display: block;
+    }
+
+    .card-heading {
+        font-size: 1.6rem !important;
+        font-weight: 700 !important;
+        color: var(--color-text-main) !important;
+        margin-bottom: 14px !important;
+        letter-spacing: -0.4px !important;
+    }
+
+    .card-description {
+        font-size: 0.95rem !important;
+        color: var(--color-text-muted) !important;
+        line-height: 1.6 !important;
+        margin-bottom: 35px !important;
+    }
+
+    .btn-card-action {
+        background-color: var(--color-text-main) !important;
+        color: #FFFFFF !important;
+        padding: 12px 35px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        border-radius: 8px !important;
+        text-align: center !important;
+        border: none !important;
+        display: inline-block !important;
+        width: auto !important;
+        transition: all 0.25s ease !important;
+    }
+
+    .dashboard-card:hover .btn-card-action {
+        background-color: var(--color-accent-ochre) !important;
+        box-shadow: 0 4px 12px rgba(216, 67, 21, 0.2) !important;
+    }
+
+    @@media (max-width: 992px) {
+        .metrics-row {
+            flex-direction: column !important;
+            gap: 15px !important;
+        }
+
+        .premium-dashboard-grid {
+            flex-direction: column !important;
+            gap: 25px !important;
+        }
+    }
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-hero">
+        <span class="hero-subtitle">Organisatsiooni Haldussüsteem</span>
+        <h1 class="hero-title">Puumarket AS</h1>
+        <p class="hero-text">Reaalajaline laovarude monitooring, puidutoodete nomenklatuur ning XML-põhise andmebaasi tsentraliseeritud juhtimispaneel.</p>
+    </div>
+
+    <h2 class="advantages-section-title">Miks valida Puumarket? Meie eelised konkurentide ees:</h2>
+
+    <div class="metrics-row">
+        <div class="metric-card">
+            <span class="metric-label">Parim puidu kvaliteet</span>
+            <p class="metric-text">Kõik meie saematerjalid läbivad range sertifitseerimise ja niiskuskontrolli. Tagame pikaajalise vastupidavuse ja geomeetrilise täpsuse.</p>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Paindlikud lahendused</span>
+            <p class="metric-text">Pakume professionaalset puidu mõõtulõikamist ja eritellimuste täitmist otse laos, säästes teie aega ja ehituskulusid.</p>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Kiire tarne objektile</span>
+            <p class="metric-text">Tänu suurele transpordipargile ja hästi organiseeritud logistikale tarnime ehitusmaterjalid teie objektile täpselt lubatud ajaks.</p>
+        </div>
+    </div>
+
+    <div class="premium-dashboard-grid">
+        <a href="/Product" class="dashboard-card">
+            <div>
+                <span class="card-meta">Moodul 01</span>
+                <h3 class="card-heading">Tooted ja materjalid</h3>
+                <p class="card-description">Saematerjali, tööriistade ja viimistlusmaterjalide jooksev laoseis. Tooteartiklite lisamine, hindade dünaamiline muutmine, kategooriate haldamine ning jooksev kontroll.</p>
+            </div>
+            <div class="btn-card-action">Ava tootenimekiri</div>
+        </a>
+
+        <a href="/Worker" class="dashboard-card">
+            <div>
+                <span class="card-meta">Moodul 02</span>
+                <h3 class="card-heading">Töötajate register</h3>
+                <p class="card-description">Ettevõtte struktuuriüksuste ja personaliosakonna andmebaas. Töötajate nimekirja vaatamine, ametikohtade positsioonide määramine, kuupalkade kontroll ja jooksev andmehaldus.</p>
+            </div>
+            <div class="btn-card-action">Ava töötajate nimekiri</div>
+        </a>
+    </div>
 </div>
 
-<div class="row mt-5">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">📦 Tooted</h5>
-                <p class="card-text">Halda puidumaterjalide tooteid - lisamine, muutmine, kustutamine</p>
-                <a href="/Product/Index" class="btn btn-primary">Avada tooted</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">👥 Töötajad</h5>
-                <p class="card-text">Halda töötajate andmeid - palka, positsiooni ja muud info</p>
-                <a href="/Worker/Index" class="btn btn-primary">Avada töötajad</a>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- Tehisintellekti kasutus / AI usage: Avalehe (Home/Index) analüütiline disain ja eeliste ploki sisu on loodud tehisintellekti abiga. -->

@@ -4,46 +4,235 @@
     ViewData["Title"] = "Töötajad";
 }
 
-<h2>Puumarketi töötajad</h2>
-<p>
-    <a asp-action="Create" class="btn btn-primary">Uus töötaja</a>
-</p>
+<style>
+    :root {
+        --color-bg: #F9F8F6;
+        --color-surface: #FFFFFF;
+        --color-text-main: #2C2523;
+        --color-text-muted: #7A6F6C;
+        --color-border: #E8E5E2;
+        --color-accent-wood: #8D6E63;
+        --color-accent-ochre: #D84315;
+        --color-accent-hover: #BF360C;
+    }
 
-<div class="form-group">
-    <form asp-action="Index" method="get">
-        <input type="text" name="searchString" placeholder="Otsi perekonnanime järgi" class="form-control" />
-        <button type="submit" class="btn btn-secondary mt-2">Otsi</button>
-    </form>
+    body {
+        background-color: var(--color-bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--color-text-main);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .premium-container {
+        background: var(--color-surface) !important;
+        border-radius: 16px !important;
+        border: 1px solid var(--color-border) !important;
+        box-shadow: 0 10px 30px rgba(44, 37, 35, 0.04) !important;
+        padding: 40px !important;
+        max-width: 1200px !important;
+        margin: 40px auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .premium-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 30px !important;
+    }
+
+    .premium-title {
+        color: var(--color-text-main) !important;
+        font-weight: 700 !important;
+        font-size: 2rem !important;
+        letter-spacing: -0.5px !important;
+        margin: 0 !important;
+    }
+
+    .btn-premium-add {
+        background-color: var(--color-accent-ochre) !important;
+        color: #FFFFFF !important;
+        padding: 12px 24px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        border-radius: 8px !important;
+        text-decoration: none !important;
+        transition: all 0.25s ease !important;
+        box-shadow: 0 4px 12px rgba(216, 67, 21, 0.15) !important;
+    }
+
+        .btn-premium-add:hover {
+            background-color: var(--color-accent-hover) !important;
+            transform: translateY(-1px);
+        }
+
+    .premium-filter-bar {
+        background: #FAF9F7 !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 12px !important;
+        padding: 15px 20px !important;
+        margin-bottom: 30px !important;
+    }
+
+    .premium-filter-form {
+        display: flex !important;
+        gap: 15px !important;
+        align-items: center !important;
+    }
+
+    .premium-input {
+        flex: 1 !important;
+        background: #FFFFFF !important;
+        border: 1px solid var(--color-border) !important;
+        border-radius: 8px !important;
+        padding: 11px 16px !important;
+        color: var(--color-text-main) !important;
+        font-size: 0.95rem !important;
+        outline: none !important;
+        transition: border-color 0.2s ease !important;
+    }
+
+        .premium-input:focus {
+            border-color: var(--color-accent-wood) !important;
+        }
+
+    .btn-premium-search {
+        background-color: var(--color-text-main) !important;
+        color: #FFFFFF !important;
+        padding: 11px 24px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        border-radius: 8px !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: background-color 0.2s ease !important;
+    }
+
+        .btn-premium-search:hover {
+            background-color: #4A3E3B !important;
+        }
+
+    .premium-table-wrapper {
+        overflow-x: auto !important;
+    }
+
+    .premium-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        text-align: left !important;
+    }
+
+        .premium-table th {
+            border-bottom: 2px solid var(--color-border) !important;
+            padding: 16px 12px !important;
+            color: var(--color-text-muted) !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        .premium-table td {
+            border-bottom: 1px solid var(--color-border) !important;
+            padding: 18px 12px !important;
+            color: var(--color-text-main) !important;
+            font-size: 0.95rem !important;
+            vertical-align: middle !important;
+        }
+
+        .premium-table tbody tr {
+            transition: background-color 0.2s ease !important;
+        }
+
+            .premium-table tbody tr:hover {
+                background-color: #FAF9F7 !important;
+            }
+
+    .premium-actions-cell {
+        display: flex !important;
+        gap: 16px !important;
+    }
+
+    .action-link {
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        transition: color 0.2s ease !important;
+    }
+
+    .link-view {
+        color: var(--color-accent-wood) !important;
+    }
+
+        .link-view:hover {
+            color: var(--color-text-main) !important;
+        }
+
+    .link-edit {
+        color: #5D4037 !important;
+    }
+
+        .link-edit:hover {
+            color: var(--color-accent-ochre) !important;
+        }
+
+    .link-delete {
+        color: #9E2A2B !important;
+    }
+
+        .link-delete:hover {
+            color: #7E1E20 !important;
+        }
+</style>
+
+<div class="premium-container">
+    <div class="premium-header">
+        <h2 class="premium-title">Puumarketi töötajad</h2>
+        <a asp-action="Create" class="btn-premium-add">Uus töötaja</a>
+    </div>
+
+    <div class="premium-filter-bar">
+        <form asp-action="Index" method="get" class="premium-filter-form">
+            <input type="text" name="searchString" placeholder="Otsi perekonnanime järgi..." class="premium-input" />
+            <button type="submit" class="btn-premium-search">Otsi</button>
+        </form>
+    </div>
+
+    <div class="premium-table-wrapper">
+        <table class="premium-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nimi</th>
+                    <th>Positsioon</th>
+                    <th>Palk</th>
+                    <th>Palkamise kuupäev</th>
+                    <th>Telefoninumber</th>
+                    <th>Tegevused</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td style="font-weight: 600;">@item.FullName</td>
+                        <td><span style="color: var(--color-text-muted);">@item.Position</span></td>
+                        <td style="font-weight: 700;">@item.Salary.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("et-EE"))</td>
+                        <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.PhoneNumber</td>
+                        <td>
+                            <div class="premium-actions-cell">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="action-link link-view">Vaata</a>
+                                <a asp-action="Update" asp-route-id="@item.Id" class="action-link link-edit">Muuda</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="action-link link-delete">Kustuta</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nimi</th>
-            <th>Positsioon</th>
-            <th>Palk (€)</th>
-            <th>Palkamise kuupäev</th>
-            <th>Telefoninumber</th>
-            <th>Tegevused</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Id</td>
-                <td>@item.FullName</td>
-                <td>@item.Position</td>
-                <td>@item.Salary.ToString("F2")</td>
-                <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
-                <td>@item.PhoneNumber</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Vaata</a>
-                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Muuda</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Kustuta</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<!-- Tehisintellekti kasutus / AI usage: Töötajate nimekirja vaate disain on täielikult moderniseeritud ja kohandatud minimalistliku premium-stiili nõuetele tehisintellekti abiga. -->
