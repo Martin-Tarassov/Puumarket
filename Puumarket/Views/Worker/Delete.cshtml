@@ -1,0 +1,38 @@
+﻿@model PuuMarket.ViewModel.WorkerDeleteViewModel
+
+@{
+    ViewData["Title"] = "Töötaja kustutamine";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Kas olete kindel, et soovite selle töötaja kustutada?</h3>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">ID</dt>
+        <dd class="col-sm-10">@Model.Id</dd>
+
+        <dt class="col-sm-2">Nimi</dt>
+        <dd class="col-sm-10">@Model.LastName, @Model.FirstMidName</dd>
+
+        <dt class="col-sm-2">Positsioon</dt>
+        <dd class="col-sm-10">@Model.Position</dd>
+
+        <dt class="col-sm-2">Palk</dt>
+        <dd class="col-sm-10">@Model.Salary.ToString("F2") €</dd>
+
+        <dt class="col-sm-2">Palkamise kuupäev</dt>
+        <dd class="col-sm-10">@Model.HireDate.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-2">Telefoninumber</dt>
+        <dd class="col-sm-10">@Model.PhoneNumber</dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="submit" value="Kustuta" class="btn btn-danger" /> |
+        <a asp-action="Index">Tagasi nimekirja juurde</a>
+    </form>
+</div>

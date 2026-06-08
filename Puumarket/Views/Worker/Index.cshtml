@@ -1,0 +1,49 @@
+﻿@model IEnumerable<PuuMarket.ViewModel.WorkerIndexViewModel>
+
+@{
+    ViewData["Title"] = "Töötajad";
+}
+
+<h2>Puumarketi töötajad</h2>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Uus töötaja</a>
+</p>
+
+<div class="form-group">
+    <form asp-action="Index" method="get">
+        <input type="text" name="searchString" placeholder="Otsi perekonnanime järgi" class="form-control" />
+        <button type="submit" class="btn btn-secondary mt-2">Otsi</button>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nimi</th>
+            <th>Positsioon</th>
+            <th>Palk (€)</th>
+            <th>Palkamise kuupäev</th>
+            <th>Telefoninumber</th>
+            <th>Tegevused</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.FullName</td>
+                <td>@item.Position</td>
+                <td>@item.Salary.ToString("F2")</td>
+                <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.PhoneNumber</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Vaata</a>
+                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Muuda</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Kustuta</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

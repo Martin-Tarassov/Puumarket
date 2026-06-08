@@ -1,0 +1,14 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Viga";
+}
+
+<h1 class="text-danger">Viga.</h1>
+<h2 class="text-danger">Päringu töötlemisel ilmnes viga.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Taotluse ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}

@@ -1,0 +1,57 @@
+﻿@model IEnumerable<PuuMarket.ViewModel.ProductIndexViewModel>
+
+@{
+    ViewData["Title"] = "Tooted";
+}
+
+<h2>Tooted</h2>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Uus toode</a>
+</p>
+
+<div class="form-group">
+    <form asp-action="Index" method="get">
+        <input type="text" name="searchString" placeholder="Otsi nime järgi" class="form-control" />
+        <select name="category" class="form-control mt-2">
+            <option value="">Kõik kategooriad</option>
+            <option value="Saematerjal">Saematerjal</option>
+            <option value="Kinnitusvahendid">Kinnitusvahendid</option>
+            <option value="Tööriistad">Tööriistad</option>
+            <option value="Viimistlusmaterjalid">Viimistlusmaterjalid</option>
+            <option value="Plaatmaterjalid">Plaatmaterjalid</option>
+        </select>
+        <button type="submit" class="btn btn-secondary mt-2">Otsi</button>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nimi</th>
+            <th>Hind</th>
+            <th>Kogus</th>
+            <th>Kategooria</th>
+            <th>Loomiskuupäev</th>
+            <th>Tegevused</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>€@item.Price.ToString("0.00")</td>
+                <td>@item.Quantity</td>
+                <td>@item.Category</td>
+                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Vaata</a>
+                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Muuda</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Kustuta</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
